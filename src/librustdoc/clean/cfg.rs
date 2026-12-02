@@ -741,6 +741,7 @@ fn human_readable_target_arch(os: Symbol) -> Option<&'static str> {
         RiscV32 => "RISC-V RV32",
         RiscV64 => "RISC-V RV64",
         S390x => "s390x",
+        SH4 => "SH4",
         Sparc => "SPARC",
         Sparc64 => "SPARC-64",
         SpirV => "SPIR-V",
