@@ -23,6 +23,7 @@ const OPTIONAL_COMPONENTS: &[&str] = &[
     "webassembly",
     "msp430",
     "sparc",
+    "superh",
     "nvptx",
     "hexagon",
     "riscv",

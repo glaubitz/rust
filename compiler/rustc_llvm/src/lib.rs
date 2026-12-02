@@ -200,6 +200,14 @@ pub fn initialize_available_targets() {
         LLVMInitializeSparcAsmParser
     );
     init_target!(
+        llvm_component = "superh",
+        LLVMInitializeSuperHTargetInfo,
+        LLVMInitializeSuperHTarget,
+        LLVMInitializeSuperHTargetMC,
+        LLVMInitializeSuperHAsmPrinter,
+        LLVMInitializeSuperHAsmParser
+    );
+    init_target!(
         llvm_component = "nvptx",
         LLVMInitializeNVPTXTargetInfo,
         LLVMInitializeNVPTXTarget,
