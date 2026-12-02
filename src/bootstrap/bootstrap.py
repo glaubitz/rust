@@ -421,6 +421,7 @@ def default_build_triple(verbose):
         "ppc64le": "powerpc64le",
         "riscv64": "riscv64gc",
         "s390x": "s390x",
+        "sh4": "sh4",
         "x64": "x86_64",
         "x86": "i686",
         "x86-64": "x86_64",
