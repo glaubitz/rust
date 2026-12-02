@@ -193,6 +193,7 @@ mod riscv;
 mod s390x;
 mod sparc;
 mod spirv;
+mod superh;
 mod wasm;
 mod x86;
 mod xtensa;
@@ -214,6 +215,7 @@ pub use riscv::{RiscVInlineAsmReg, RiscVInlineAsmRegClass};
 pub use s390x::{S390xInlineAsmReg, S390xInlineAsmRegClass};
 pub use sparc::{SparcInlineAsmReg, SparcInlineAsmRegClass};
 pub use spirv::{SpirVInlineAsmReg, SpirVInlineAsmRegClass};
+pub use superh::{SuperHInlineAsmReg, SuperHInlineAsmRegClass};
 pub use wasm::{WasmInlineAsmReg, WasmInlineAsmRegClass};
 pub use x86::{X86InlineAsmReg, X86InlineAsmRegClass};
 pub use xtensa::{XtensaInlineAsmReg, XtensaInlineAsmRegClass};
@@ -240,6 +242,7 @@ pub enum InlineAsmArch {
     Sparc,
     Sparc64,
     SpirV,
+    SuperH,
     Wasm32,
     Wasm64,
     Xtensa,
@@ -270,6 +273,7 @@ impl InlineAsmArch {
             Arch::PowerPC => Some(Self::PowerPC),
             Arch::PowerPC64 => Some(Self::PowerPC64),
             Arch::S390x => Some(Self::S390x),
+            Arch::SH4 => Some(Self::SuperH),
             Arch::Sparc => Some(Self::Sparc),
             Arch::Sparc64 => Some(Self::Sparc64),
             Arch::SpirV => Some(Self::SpirV),
@@ -300,6 +304,7 @@ pub enum InlineAsmReg {
     LoongArch(LoongArchInlineAsmReg),
     Mips(MipsInlineAsmReg),
     S390x(S390xInlineAsmReg),
+    SuperH(SuperHInlineAsmReg),
     Sparc(SparcInlineAsmReg),
     SpirV(SpirVInlineAsmReg),
     Wasm(WasmInlineAsmReg),
@@ -326,6 +331,7 @@ impl InlineAsmReg {
             Self::LoongArch(r) => r.name().into(),
             Self::Mips(r) => r.name().into(),
             Self::S390x(r) => r.name().into(),
+            Self::SuperH(r) => r.name().into(),
             Self::Sparc(r) => r.name().into(),
             Self::Xtensa(r) => r.name().into(),
             Self::Bpf(r) => r.name().into(),
@@ -391,6 +397,7 @@ impl InlineAsmReg {
                 Self::Sparc(SparcInlineAsmReg::parse(name)?)
             }
             InlineAsmArch::SpirV => Self::SpirV(SpirVInlineAsmReg::parse(name)?),
+            InlineAsmArch::SuperH => Self::SuperH(SuperHInlineAsmReg::parse(name)?),
             InlineAsmArch::Wasm32 | InlineAsmArch::Wasm64 => {
                 Self::Wasm(WasmInlineAsmReg::parse(name)?)
             }
@@ -424,6 +431,7 @@ impl InlineAsmReg {
             Self::Mips(r) => r.validate(arch, reloc_model, target_features, target, is_clobber),
             Self::S390x(r) => r.validate(arch, reloc_model, target_features, target, is_clobber),
             Self::Sparc(r) => r.validate(arch, reloc_model, target_features, target, is_clobber),
+            Self::SuperH(r) => r.validate(arch, reloc_model, target_features, target, is_clobber),
             Self::Bpf(r) => r.validate(arch, reloc_model, target_features, target, is_clobber),
             Self::Avr(r) => r.validate(arch, reloc_model, target_features, target, is_clobber),
             Self::Xtensa(r) => r.validate(arch, reloc_model, target_features, target, is_clobber),
@@ -454,6 +462,7 @@ impl InlineAsmReg {
             Self::Mips(r) => r.emit(out, arch, modifier),
             Self::S390x(r) => r.emit(out, arch, modifier),
             Self::Sparc(r) => r.emit(out, arch, modifier),
+            Self::SuperH(r) => r.emit(out, arch, modifier),
             Self::Xtensa(r) => r.emit(out, arch, modifier),
             Self::Bpf(r) => r.emit(out, arch, modifier),
             Self::Avr(r) => r.emit(out, arch, modifier),
@@ -477,6 +486,7 @@ impl InlineAsmReg {
             Self::Mips(r) => r.overlapping_regs(|r| cb(Self::Mips(r))),
             Self::S390x(r) => r.overlapping_regs(|r| cb(Self::S390x(r))),
             Self::Sparc(r) => r.overlapping_regs(|r| cb(Self::Sparc(r))),
+            Self::SuperH(r) => r.overlapping_regs(|r| cb(Self::SuperH(r))),
             Self::Xtensa(_) => cb(self),
             Self::Bpf(r) => r.overlapping_regs(|r| cb(Self::Bpf(r))),
             Self::Avr(r) => r.overlapping_regs(|r| cb(Self::Avr(r))),
@@ -504,6 +514,7 @@ pub enum InlineAsmRegClass {
     S390x(S390xInlineAsmRegClass),
     Sparc(SparcInlineAsmRegClass),
     SpirV(SpirVInlineAsmRegClass),
+    SuperH(SuperHInlineAsmRegClass),
     Wasm(WasmInlineAsmRegClass),
     Xtensa(XtensaInlineAsmRegClass),
     Bpf(BpfInlineAsmRegClass),
@@ -531,6 +542,7 @@ impl InlineAsmRegClass {
             Self::S390x(r) => r.name(),
             Self::Sparc(r) => r.name(),
             Self::SpirV(r) => r.name(),
+            Self::SuperH(r) => r.name(),
             Self::Wasm(r) => r.name(),
             Self::Xtensa(r) => r.name(),
             Self::Bpf(r) => r.name(),
@@ -560,6 +572,7 @@ impl InlineAsmRegClass {
             Self::S390x(r) => r.suggest_class(arch, ty).map(InlineAsmRegClass::S390x),
             Self::Sparc(r) => r.suggest_class(arch, ty).map(InlineAsmRegClass::Sparc),
             Self::SpirV(r) => r.suggest_class(arch, ty).map(InlineAsmRegClass::SpirV),
+            Self::SuperH(r) => r.suggest_class(arch, ty).map(InlineAsmRegClass::SuperH),
             Self::Wasm(r) => r.suggest_class(arch, ty).map(InlineAsmRegClass::Wasm),
             Self::Xtensa(r) => r.suggest_class(arch, ty).map(InlineAsmRegClass::Xtensa),
             Self::Bpf(r) => r.suggest_class(arch, ty).map(InlineAsmRegClass::Bpf),
@@ -592,6 +605,7 @@ impl InlineAsmRegClass {
             Self::S390x(r) => r.suggest_modifier(arch, ty),
             Self::Sparc(r) => r.suggest_modifier(arch, ty),
             Self::SpirV(r) => r.suggest_modifier(arch, ty),
+            Self::SuperH(r) => r.suggest_modifier(arch, ty),
             Self::Wasm(r) => r.suggest_modifier(arch, ty),
             Self::Xtensa(r) => r.suggest_modifier(arch, ty),
             Self::Bpf(r) => r.suggest_modifier(arch, ty),
@@ -624,6 +638,7 @@ impl InlineAsmRegClass {
             Self::S390x(r) => r.default_modifier(arch),
             Self::Sparc(r) => r.default_modifier(arch),
             Self::SpirV(r) => r.default_modifier(arch),
+            Self::SuperH(r) => r.default_modifier(arch),
             Self::Wasm(r) => r.default_modifier(arch),
             Self::Xtensa(r) => r.default_modifier(arch),
             Self::Bpf(r) => r.default_modifier(arch),
@@ -659,6 +674,7 @@ impl InlineAsmRegClass {
             Self::S390x(r) => r.supported_types(arch).into(),
             Self::Sparc(r) => r.supported_types(arch).into(),
             Self::SpirV(r) => r.supported_types(arch).into(),
+            Self::SuperH(r) => r.supported_types(arch).into(),
             Self::Wasm(r) => r.supported_types(arch).into(),
             Self::Xtensa(r) => r.supported_types(arch).into(),
             Self::Bpf(r) => r.supported_types(arch).into(),
@@ -699,6 +715,7 @@ impl InlineAsmRegClass {
                 Self::Sparc(SparcInlineAsmRegClass::parse(name)?)
             }
             InlineAsmArch::SpirV => Self::SpirV(SpirVInlineAsmRegClass::parse(name)?),
+            InlineAsmArch::SuperH => Self::SuperH(SuperHInlineAsmRegClass::parse(name)?),
             InlineAsmArch::Wasm32 | InlineAsmArch::Wasm64 => {
                 Self::Wasm(WasmInlineAsmRegClass::parse(name)?)
             }
@@ -734,6 +751,7 @@ impl InlineAsmRegClass {
             Self::S390x(r) => r.valid_modifiers(arch),
             Self::Sparc(r) => r.valid_modifiers(arch),
             Self::SpirV(r) => r.valid_modifiers(arch),
+            Self::SuperH(r) => r.valid_modifiers(arch),
             Self::Wasm(r) => r.valid_modifiers(arch),
             Self::Xtensa(r) => r.valid_modifiers(arch),
             Self::Bpf(r) => r.valid_modifiers(arch),
@@ -972,6 +990,11 @@ pub fn allocatable_registers(
         InlineAsmArch::SpirV => {
             let mut map = spirv::regclass_map();
             spirv::fill_reg_map(arch, reloc_model, target_features, target, &mut map);
+            map
+        }
+        InlineAsmArch::SuperH => {
+            let mut map = superh::regclass_map();
+            superh::fill_reg_map(arch, reloc_model, target_features, target, &mut map);
             map
         }
         InlineAsmArch::Wasm32 | InlineAsmArch::Wasm64 => {

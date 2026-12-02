@@ -798,6 +798,7 @@ impl<'a, Ty> FnAbi<'a, Ty> {
             Arch::PowerPC64 => compute_abi::<powerpc64::PowerPC64CallConv, _, _>(cx, self),
             Arch::S390x => compute_abi::<s390x::S390XCallConv, _, _>(cx, self),
             Arch::Msp430 => compute_abi::<msp430::MSP430CallConv, _, _>(cx, self),
+            Arch::SH4 => compute_abi::<superh::SuperHCallConv, _, _>(cx, self),
             Arch::Sparc => compute_abi::<sparc::SparcCallConv, _, _>(cx, self),
             Arch::Sparc64 => compute_abi::<sparc64::Sparc64CallConv, _, _>(cx, self),
             Arch::Nvptx64 => {

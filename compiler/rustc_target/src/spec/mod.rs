@@ -1331,6 +1331,7 @@ supported_targets! {
     ("s390x-unknown-linux-gnu", s390x_unknown_linux_gnu),
     ("s390x-unknown-none-softfloat", s390x_unknown_none_softfloat),
     ("s390x-unknown-linux-musl", s390x_unknown_linux_musl),
+    ("sh4-unknown-linux-gnu", sh4_unknown_linux_gnu),
     ("sparc-unknown-linux-gnu", sparc_unknown_linux_gnu),
     ("sparc64-unknown-linux-gnu", sparc64_unknown_linux_gnu),
     ("arm-unknown-linux-gnueabi", arm_unknown_linux_gnueabi),
@@ -1786,6 +1787,7 @@ crate::target_spec_enum! {
         RiscV32 = "riscv32",
         RiscV64 = "riscv64",
         S390x = "s390x",
+        SH4 = "sh4",
         Sparc = "sparc",
         Sparc64 = "sparc64",
         SpirV = "spirv",
@@ -1823,6 +1825,7 @@ impl Arch {
             Self::RiscV32 => sym::riscv32,
             Self::RiscV64 => sym::riscv64,
             Self::S390x => sym::s390x,
+            Self::SH4 => sym::sh4,
             Self::Sparc => sym::sparc,
             Self::Sparc64 => sym::sparc64,
             Self::SpirV => sym::spirv,
@@ -1843,7 +1846,7 @@ impl Arch {
             AArch64 | RiscV32 | RiscV64 => true,
             AmdGpu | Arm | Arm64EC | Avr | Bpf | CSky | Hexagon | LoongArch32 | LoongArch64
             | M68k | Mips | Mips32r6 | Mips64 | Mips64r6 | Msp430 | Nvptx64 | PowerPC
-            | PowerPC64 | S390x | Sparc | Sparc64 | SpirV | Wasm32 | Wasm64 | X86 | X86_64
+            | PowerPC64 | S390x | SH4 | Sparc | Sparc64 | SpirV | Wasm32 | Wasm64 | X86 | X86_64
             | Xtensa | Other(_) => false,
         }
     }
@@ -2179,7 +2182,7 @@ impl Target {
             // - Check that calling c-variadic functions defined in Rust can be called from C.
             // For most targets `tests/run-make/c-link-to-rust-va-list-fn` can be used here.
             // For no_std targets a manual setup may be needed.
-            Sparc | Avr | M68k | Msp430 => {
+            Sparc | Avr | M68k | Msp430 | SH4 => {
                 CVariadicStatus::Unstable { feature: sym::c_variadic_experimental_arch }
             }
 
@@ -3001,6 +3004,7 @@ impl Target {
             Arch::PowerPC64 => (Architecture::PowerPc64, None),
             Arch::RiscV32 => (Architecture::Riscv32, None),
             Arch::RiscV64 => (Architecture::Riscv64, None),
+            Arch::SH4 => (Architecture::SuperH, None),
             Arch::Sparc => {
                 if internal_target_features.contains(&sym::v8plus) {
                     // Target uses V8+, aka EM_SPARC32PLUS, aka 64-bit V9 but in 32-bit mode

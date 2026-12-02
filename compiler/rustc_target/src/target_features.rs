@@ -1081,6 +1081,23 @@ const SPARC_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
     // tidy-alphabetical-end
 ];
 
+static SUPERH_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
+    // tidy-alphabetical-start
+    ("dsp", Unstable(sym::superh_target_feature), &[]),
+    ("fp32", Unstable(sym::superh_target_feature), &[]),
+    ("fp64", Unstable(sym::superh_target_feature), &["fp32"]),
+    ("fsca", Unstable(sym::superh_target_feature), &["fp32"]),
+    ("fsrra", Unstable(sym::superh_target_feature), &["fp32"]),
+    ("gprbanks", Unstable(sym::superh_target_feature), &[]),
+    ("sh2", Unstable(sym::superh_target_feature), &[]),
+    ("sh2a", Unstable(sym::superh_target_feature), &["sh2"]),
+    ("sh3", Unstable(sym::superh_target_feature), &["sh2"]),
+    ("sh3e", Unstable(sym::superh_target_feature), &["sh3", "fp32"]),
+    ("sh4", Unstable(sym::superh_target_feature), &["sh3", "fp32", "fp64", "gprbanks"]),
+    ("sh4a", Unstable(sym::superh_target_feature), &["sh4", "fsca", "fsrra"]),
+    // tidy-alphabetical-end
+];
+
 static M68K_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
     // tidy-alphabetical-start
     ("isa-68000", Unstable(sym::m68k_target_feature), &[]),
@@ -1297,6 +1314,7 @@ impl Target {
             Arch::LoongArch32 | Arch::LoongArch64 => LOONGARCH_FEATURES,
             Arch::S390x => IBMZ_FEATURES,
             Arch::Sparc | Arch::Sparc64 => SPARC_FEATURES,
+            Arch::SH4 => SUPERH_FEATURES,
             Arch::M68k => M68K_FEATURES,
             Arch::Avr => AVR_FEATURES,
             Arch::Xtensa => XTENSA_FEATURES,
