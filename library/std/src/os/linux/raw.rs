@@ -29,6 +29,7 @@ pub use self::arch::{blkcnt_t, blksize_t, ino_t, nlink_t, off_t, stat, time_t};
     target_arch = "m68k",
     target_arch = "csky",
     target_arch = "powerpc",
+    target_arch = "sh4",
     target_arch = "sparc",
     target_arch = "arm",
 ))]
