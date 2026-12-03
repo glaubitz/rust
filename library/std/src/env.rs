@@ -1101,6 +1101,7 @@ pub mod consts {
     /// * `"riscv32"`
     /// * `"riscv64"`
     /// * `"s390x"`
+    /// * `"sh4"`
     /// * `"sparc"`
     /// * `"sparc64"`
     /// * `"hexagon"`
